@@ -56,6 +56,14 @@ Actual: 200 OK, body {"reason": "Bad credentials"}.
 Expected: 401 Unauthorized. A failed login should not return a success status. (Expectation from standard HTTP semantics; to be compared with the documentation.)
 Severity: Medium. Priority: Medium. Clients that check only the status code will treat a failed login as a success.
 Evidence: AUTH-4-bad-login.png, AUTH-6-basic-on-auth.png
+BUG-04 (API robustness): Missing firstname causes 500 Internal Server Error
+Environment: Windows, Postman desktop, 5 Dec 2026, restful-booker.herokuapp.com
+Steps: POST /booking with a valid body that has no "firstname" field
+Actual: 500 Internal Server Error, repeated on every attempt.
+Expected: 400 Bad Request with a message naming the missing field. Invalid input must not crash the server. (Source: HTTP standard; documentation says: fill in after Step 2)
+Severity: Major. Priority: High. The client gets no useful error, and a server error hides a validation problem.
+Evidence: API-500-missing-firstname.png
+
 
 ## Questions for the product owner
 -
