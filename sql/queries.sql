@@ -38,3 +38,4 @@ FROM rooms r
 LEFT JOIN bookings b ON b.room_id = r.id AND LOWER(b.status) <> 'cancelled'
 GROUP BY r.id, r.room_number
 ORDER BY r.id;
+-- Part 5.2: Data audit. One row per problem found; check_id (A01 to A21) names the problem.
