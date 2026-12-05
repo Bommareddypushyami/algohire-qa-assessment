@@ -39,3 +39,23 @@ LEFT JOIN bookings b ON b.room_id = r.id AND LOWER(b.status) <> 'cancelled'
 GROUP BY r.id, r.room_number
 ORDER BY r.id;
 -- Part 5.2: Data audit. One row per problem found; check_id (A01 to A21) names the problem.
+-- Part 5.2 continued: constraints that would have prevented each problem.
+-- These would FAIL on the current data, which proves the problems exist. Run them on a clean schema.
+ALTER TABLE rooms    ADD CONSTRAINT uq_room_number UNIQUE (room_number);                          -- A01
+ALTER TABLE rooms    ADD CONSTRAINT ck_price CHECK (price_per_night > 0);                         -- A02
+ALTER TABLE rooms    ALTER COLUMN price_per_night SET NOT NULL;                                   -- A02
+CREATE UNIQUE INDEX uq_guest_email ON guests (LOWER(email));                                      -- A03
+ALTER TABLE guests   ADD CONSTRAINT ck_email CHECK (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$');       -- A04
+ALTER TABLE bookings ADD CONSTRAINT ck_dates CHECK (checkout > checkin);                          -- A06
+ALTER TABLE bookings ADD CONSTRAINT fk_room  FOREIGN KEY (room_id)  REFERENCES rooms(id);         -- A07
+ALTER TABLE bookings ADD CONSTRAINT fk_guest FOREIGN KEY (guest_id) REFERENCES guests(id);        -- A08
+ALTER TABLE payments ADD CONSTRAINT fk_booking FOREIGN KEY (booking_id) REFERENCES bookings(id);  -- A09
+ALTER TABLE messages ADD CONSTRAINT fk_msg_guest FOREIGN KEY (guest_id) REFERENCES guests(id);    -- A10
+ALTER TABLE bookings ADD CONSTRAINT ck_status CHECK (status IN ('confirmed','cancelled'));        -- A11
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+ALTER TABLE bookings ADD CONSTRAINT no_overlap EXCLUDE USING gist
+  (room_id WITH =, daterange(checkin, checkout) WITH &&) WHERE (status <> 'cancelled');           -- A12
+ALTER TABLE bookings ADD CONSTRAINT ck_created CHECK (created_at::date <= checkin);               -- A19
+-- A13, A15, A17, A18, A20, A21 compare values across tables, so a CHECK cannot do it; they need triggers or server-side logic.
+-- A14: add an idempotency_key column to payments and make it UNIQUE.
+-- A16: remove depositpaid or derive it from captured payments.
