@@ -6,7 +6,7 @@
 - Device: postman desktop app,Laptop
 - Date/time: 5 dec 2026 , around 11:30 to 14:00 IST
 - API: https://restful-booker.herokuapp.com
-- Website: https://automationintesting.online (not tested yet)
+- Website: https://automationintesting.online 
 
 ### Ways the API accepts credentials
 1. Token: POST /auth with {"username","password"} in the JSON body returns {"token": "..."}. The token is sent as a "Cookie: token=<value>" header on PUT, PATCH and DELETE.
