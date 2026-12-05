@@ -1,3 +1,9 @@
+<img width="788" height="435" alt="Auth-1" src="https://github.com/user-attachments/assets/d83f0894-7192-4138-ae3e-c4c03a24cf0b" />
+<img width="725" height="444" alt="Auth-2" src="https://github.com/user-attachments/assets/42cd17a4-b17f-4518-bb04-dd073c230cf4" />
+<img width="719" height="436" alt="Auth-3" src="https://github.com/user-attachments/assets/861b980b-57b9-4d2f-b5a4-c23c0b687b14" />
+<img width="665" height="471" alt="Auth-4" src="https://github.com/user-attachments/assets/83da559f-5f08-43cf-a851-51cac6b48a95" />
+<img width="810" height="482" alt="Auth-5" src="https://github.com/user-attachments/assets/338c61da-1ca9-428a-b6c9-6d1776bc5303" />
+<img width="789" height="435" alt="Auth-6" src="https://github.com/user-attachments/assets/9539d46f-d6c7-4c06-a606-526d8ed30ecf" />
 <img width="1920" height="1080" alt="Audit-output-2 png" src="https://github.com/user-attachments/assets/b47df809-b018-463c-8098-ee65bbbd2a0c" />
 <img width="1920" height="1080" alt="Audit-output-1 png" src="https://github.com/user-attachments/assets/145a7665-1864-4fd3-8a83-0f3890309617" />
 <img width="1920" height="1080" alt="checkout-before-checkin png" src="https://github.com/user-attachments/assets/7cbad4eb-9cc4-400b-b88f-b9c7452f0cc5" />
