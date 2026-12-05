@@ -63,6 +63,13 @@ Actual: 500 Internal Server Error, repeated on every attempt.
 Expected: 400 Bad Request with a message naming the missing field. Invalid input must not crash the server. (Source: HTTP standard; documentation says: fill in after Step 2)
 Severity: Major. Priority: High. The client gets no useful error, and a server error hides a validation problem.
 Evidence: API-500-missing-firstname.png
+BUG-07 (Functional): Booking can be made for dates in the past
+Environment: Windows, Chrome, automationintesting.online, 5 Dec 2026
+Steps: 1) Open a room  2) Select 1 Dec 2026 to 3 Dec 2026 (today is 5 Dec 2026)  3) Enter guest details  4) Click Reserve Now
+Actual: The booking is accepted and a confirmation is shown.
+Expected: Past dates cannot be selected or reserved. (Source: common booking logic; a guest cannot stay in the past. Confirm with the product owner.)
+Severity: Medium. Priority: Medium. It lets bad bookings reach the calendar and the owner's reports.
+
 
 
 ## Questions for the product owner
