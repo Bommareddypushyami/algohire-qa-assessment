@@ -13,8 +13,7 @@ Date tested: 5 Dec 2026 (IST)
 | SQL queries, audit and explanations (Part 5) | `sql/queries.sql` |
 | Evidence, named by bug and test ID | `evidence/` |
 | Automation (bonus) | `automation/` |
-| Walkthrough video (3 minutes or less) | VIDEO LINK HERE |https://www.loom.com/share/94af02740cf04d199af0c25f45fdc46a
-
+| Walkthrough video (3 minutes or less) | VIDEO LINK HERE | https://www.loom.com/share/94af02740cf04d199af0c25f45fdc46a
 ## Scope and environment
 
 - Website: https://automationintesting.online (public shared site)
